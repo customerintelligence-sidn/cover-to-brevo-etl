@@ -11,6 +11,15 @@ from connectors.destinations.brevo import BrevoClient
 setup_logger()
 
 
+def resolve_secret(secret_name: str) -> str:
+    """Usa variable de entorno como fallback temporal si no hay permiso en Secret Manager."""
+    env_key = secret_name.upper().replace("-", "_")
+    env_val = os.getenv(env_key)
+    if env_val:
+        return env_val
+    return get_secret(secret_name)
+
+
 def cover_to_brevo_etl(request):
     args = request.args or {}
     body = request.get_json(silent=True) or {}
@@ -25,8 +34,8 @@ def cover_to_brevo_etl(request):
 
     try:
         config = load_client_config(project_name)
-        brevo_key = get_secret(config["secrets"]["brevo"])
-        cover_key = get_secret(config["secrets"]["covermanager"])
+        brevo_key = resolve_secret(config["secrets"]["brevo"])
+        cover_key = resolve_secret(config["secrets"]["covermanager"])
 
         brevo = BrevoClient(brevo_key, config)
         cover = CoverManagerClient(cover_key)
