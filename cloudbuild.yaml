@@ -2,15 +2,16 @@ steps:
   - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
     args:
       - gcloud
-      - functions
+      - run
       - deploy
       - cover-to-brevo-etl
-      - --gen2
-      - --runtime=python311
-      - --region=europe-southwest1
       - --source=.
-      - --entry-point=cover_to_brevo_etl
-      - --trigger-http
+      - --region=europe-southwest1
+      - --project=sidn-ci-testing
+      - --function=cover_to_brevo_etl
+      - --base-image=python311
+      - --service-account=mindtrack-testing@sidn-ci-testing.iam.gserviceaccount.com
       - --timeout=540s
       - --memory=512Mi
-      - --set-env-vars=GCP_PROJECT=$PROJECT_ID
+options:
+  logging: CLOUD_LOGGING_ONLY
