@@ -7,7 +7,7 @@ secrets:
 pipeline:
   contacts: true
   reservations: true
-  rfm: false                # Activar cuando se definan ventanas por unidad
+  rfm: false              
 
 rgpd:
   preserve_blacklists: true
