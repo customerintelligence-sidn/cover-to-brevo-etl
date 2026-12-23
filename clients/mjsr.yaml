@@ -1,0 +1,95 @@
+project_name: "mjsr"
+
+secrets:
+  covermanager: "sm-mjsr-covermanager-api"
+  brevo: "sm-mjsr-brevo-api"
+
+pipeline:
+  contacts: true
+  reservations: true
+  rfm: true
+
+rgpd:
+  preserve_blacklists: true
+  preserve_original_source: true
+  first_source_field: "PRIMER_ORIGEN"
+  last_source_field: "ULTIMO_ORIGEN"
+
+defaults:
+  phone_prefix: "34"
+  legacy_phone_prefix: "34"
+  restaurant_id: "restaurante-monastrell"
+  search_customer_in_cover: false
+
+business_units:
+  - "Restauracion"
+
+restaurants:
+  - id: 1
+    cover_slug: "restaurante-monastrell"
+    brevo_key: "monastrell"
+    aliases: ["restaurante-monastrell", "monastrell"]
+    rfm_cycle_days: 90
+    rfm_suffix: "MONASTRELL"
+  - id: 2
+    cover_slug: "restaurante-vaqueria"
+    brevo_key: "vaquer_a"
+    aliases: ["restaurante-vaqueria", "vaquer_a", "vaquer"]
+    rfm_cycle_days: 60
+    rfm_suffix: "VAQUERIA"
+  - id: 3
+    cover_slug: "restaurante-tribeca-alicante"
+    brevo_key: "tribeca_alicante"
+    aliases: ["restaurante-tribeca-alicante", "tribeca_alicante", "tribeca"]
+    rfm_cycle_days: 60
+    rfm_suffix: "TRIBECA"
+  - id: 4
+    cover_slug: "restaurante-latabernagourmet"
+    brevo_key: "taberna_del_gourmet"
+    aliases: ["restaurante-latabernagourmet", "taberna_del_gourmet", "taberna"]
+    rfm_cycle_days: 30
+    rfm_suffix: "TABERNAGOURMET"
+  - id: 5
+    cover_slug: "restaurante-taberna-del-gourmet-del-corte-ingles"
+    brevo_key: "taberna_del_gourmet___corte_ingl_s"
+    aliases: ["restaurante-taberna-del-gourmet-del-corte-ingles", "taberna_del_gourmet___corte_ingl_s", "corte ingl"]
+    rfm_cycle_days: 30
+    rfm_suffix: "TABERNA_ECI"
+
+contacts:
+  source_name: "covermanager"
+  field_mapping:
+    first_name: "NOMBRE"
+    last_name: "APELLIDOS"
+    language: "IDIOMA"
+    country: "PAIS"
+    id_client: "EXT_ID"
+    optin_flag: "OPTIN_COVERMANAGER"
+
+reservations:
+  chunk_size_days: 10
+  attribute_mapping:
+    - { name: "id_de_reserva", cover_name: "id" }
+    - { name: "fecha", cover_name: "date" }
+    - { name: "hora", cover_name: "time" }
+    - { name: "restaurante", cover_name: "restaurant" }
+    - { name: "origen", cover_name: "origin" }
+    - { name: "proviene_de", cover_name: "provenance" }
+    - { name: "tipo", cover_name: "tipo" }
+    - { name: "turno", cover_name: "turno" }
+    - { name: "mesa", cover_name: "mesa" }
+    - { name: "es_grupo", cover_name: "is_group" }
+    - { name: "c_digo", cover_name: "codigo" }
+    - { name: "anotado_por", cover_name: "anotadopor" }
+    - { name: "f__de_anotaci_n", cover_name: "date_add" }
+    - { name: "hora_de_anotaci_n", cover_name: "time_add" }
+    - { name: "estado", cover_name: "estado" }
+    - { name: "tel__reserva", cover_name: "telefono" }
+    - { name: "pax", cover_name: "pax" }
+    - { name: "observaciones", cover_name: "observaciones" }
+    - { name: "ref", cover_name: "ref" }
+    - { name: "nombre", cover_name: "nombre" }
+
+rfm:
+  enabled: true
+  general_windows_days: [45, 365]

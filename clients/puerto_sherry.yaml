@@ -1,0 +1,64 @@
+project_name: "puertosherry"
+
+secrets:
+  covermanager: "sm-puertosherry-covermanager-api"
+  brevo: "sm-puertosherry-brevo-api"
+
+pipeline:
+  contacts: true
+  reservations: true
+  rfm: false                # Activar cuando se definan ventanas por unidad
+
+rgpd:
+  preserve_blacklists: true
+  preserve_original_source: true
+  first_source_field: "PRIMER_ORIGEN"
+  last_source_field: "ULTIMO_ORIGEN"
+
+defaults:
+  phone_prefix: "34"
+  restaurant_id: "PENDIENTE_SLUG_RESTAURANTE"
+  search_customer_in_cover: false
+
+business_units:
+  - "Hotel"
+  - "Suite Marina"
+  - "Eventos"
+  - "Club Nautico"
+  - "Restauracion"
+
+restaurants:
+  - id: 1
+    cover_slug: "PENDIENTE_SLUG_RESTAURANTE"
+    brevo_key: "restaurante_puerto_sherry"
+    aliases: ["PENDIENTE_SLUG_RESTAURANTE"]
+    rfm_cycle_days: 60
+    rfm_suffix: "PRINCIPAL"
+
+contacts:
+  source_name: "covermanager"
+  field_mapping:
+    first_name: "NOMBRE"
+    last_name: "APELLIDOS"
+    language: "IDIOMA"
+    country: "PAIS"
+    id_client: "EXT_ID"
+    optin_flag: "OPTIN_COVERMANAGER"
+    business_unit_field: "UNIDAD_NEGOCIO"
+
+reservations:
+  chunk_size_days: 10
+  attribute_mapping:
+    - { name: "id_de_reserva", cover_name: "id" }
+    - { name: "fecha", cover_name: "date" }
+    - { name: "hora", cover_name: "time" }
+    - { name: "restaurante", cover_name: "restaurant" }
+    - { name: "origen", cover_name: "origin" }
+    - { name: "estado", cover_name: "estado" }
+    - { name: "pax", cover_name: "pax" }
+    - { name: "tel__reserva", cover_name: "telefono" }
+    - { name: "nombre", cover_name: "nombre" }
+
+rfm:
+  enabled: false
+  general_windows_days: [45, 365]
