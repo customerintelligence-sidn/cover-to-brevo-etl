@@ -12,8 +12,6 @@ pipeline:
 rgpd:
   preserve_blacklists: true
   preserve_original_source: true
-  first_source_field: "PRIMER_ORIGEN"
-  last_source_field: "ULTIMO_ORIGEN"
 
 defaults:
   phone_prefix: "34"
