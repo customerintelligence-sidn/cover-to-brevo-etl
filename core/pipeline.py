@@ -1,3 +1,4 @@
+from logging import config
 import time
 from core.logger import log_event
 from jobs.audit_schema import run_audit_schema
@@ -7,7 +8,7 @@ from jobs.calc_rfm import run_calc_rfm
 
 def run_full_pipeline(cover, brevo, config: dict, args: dict, body: dict) -> dict:
     start_ts = time.time()
-    client_id = config["client_id"]
+    client_id = config.get("client_id") or config.get("project_name")
     steps_cfg = config.get("pipeline", {})
     requested_step = (args.get("step") or body.get("step") or "all").lower()
     mode = (args.get("mode") or body.get("mode") or "sync").lower()
