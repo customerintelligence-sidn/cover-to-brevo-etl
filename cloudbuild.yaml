@@ -1,0 +1,16 @@
+steps:
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    args:
+      - gcloud
+      - functions
+      - deploy
+      - cover-to-brevo-etl
+      - --gen2
+      - --runtime=python311
+      - --region=europe-southwest1
+      - --source=.
+      - --entry-point=cover_to_brevo_etl
+      - --trigger-http
+      - --timeout=540s
+      - --memory=512Mi
+      - --set-env-vars=GCP_PROJECT=$PROJECT_ID
